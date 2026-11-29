@@ -1,4 +1,4 @@
-import { Card, Eyebrow, Heading, ActionCard, Accent, Logo, Icon, Snow, Text } from '@ui';
+import { Card, Eyebrow, Heading, ActionCard, Accent, Logo, Icon, Snow } from '@ui';
 import { Link, useNavigate } from 'react-router';
 import styles from './Start.module.css';
 import Garland from './Garland';

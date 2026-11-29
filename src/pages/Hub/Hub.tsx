@@ -36,7 +36,8 @@ function Hub() {
             <div className={layout.row}>
                 <Button onPress={() => navigate('/create')}><Icon name="plus" size={18} /> Create</Button>
                 <Button variant="gold" onPress={() => navigate('/join')}><Icon name="users" size={18} /> Join</Button>
-                {canInstall && <Button variant="quiet" onPress={install}><Icon name="download" size={18} /> Install app</Button>}
+                <Button variant="quiet" onPress={() => navigate('/key')}><Icon name="key" size={18} /> Your Santa key</Button>
+                {canInstall &&<Button variant="quiet" onPress={install}><Icon name="download" size={18} /> Install app</Button>}
             </div>
             {showIOSHint && <Text muted>To install, tap Share then Add to Home Screen.</Text>}
 

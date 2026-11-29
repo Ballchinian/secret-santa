@@ -31,7 +31,6 @@ function Create() {
                     <Button type="submit" fullWidth isDisabled={busy}>Create exchange <Icon name="arrow-right" size={18} /></Button>
                 </Form>
             </Card>
-            <Text muted>No email needed. Everything is deleted 30 days after the exchange.</Text>
         </Page>
     );
 }

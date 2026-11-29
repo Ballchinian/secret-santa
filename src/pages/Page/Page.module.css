@@ -18,6 +18,10 @@
     padding: 0 var(--space-md);
 }
 
+.wide {
+    max-width: 1120px;
+}
+
 .row {
     display: flex;
     flex-wrap: wrap;

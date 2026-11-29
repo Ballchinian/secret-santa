@@ -16,6 +16,7 @@ import { Me } from './Me';
 import { Members } from './Members';
 import { Votes } from './Votes';
 import { YourPerson } from './YourPerson';
+import styles from './Event.module.css';
 
 const IGNORED_NOTICES = {
     too_few: 'Some exclusions were ignored because someone had too few people left to draw.',
@@ -39,7 +40,7 @@ function Event() {
     }
 
     return (
-        <Page snow>
+        <Page snow wide={data?.role === 'member'}>
             {!data && <Text muted>Loading…</Text>}
             {data?.role === 'guest' && <Guest view={data} refresh={refresh} />}
             {data?.role === 'member' && <Exchange view={data} refresh={refresh} />}
@@ -57,13 +58,19 @@ function Exchange({ view, refresh }: { view: MemberView; refresh: () => Promise<
                 <Eyebrow>{formatDate(details.date)} · {daysUntil(details.date)}</Eyebrow>
                 <Heading level={1}>{details.name}</Heading>
             </header>
-            <Votes view={view} refresh={refresh} />
-            {view.yourPerson && <YourPerson code={view.code} person={view.yourPerson} />}
-            {view.exclusionsIgnored && <Text muted>{IGNORED_NOTICES[view.exclusionsIgnored]}</Text>}
-            {status === 'waiting' && <Invite code={view.code} />}
-            <Details view={view} refresh={refresh} />
-            <Members view={view} refresh={refresh} />
-            <Me view={view} refresh={refresh} />
+            <div className={styles.columns}>
+                <div className={styles.column}>
+                    <Votes view={view} refresh={refresh} />
+                    {view.yourPerson && <YourPerson code={view.code} person={view.yourPerson} />}
+                    {view.exclusionsIgnored && <Text muted>{IGNORED_NOTICES[view.exclusionsIgnored]}</Text>}
+                    {status === 'waiting' && <Invite code={view.code} />}
+                    <Details view={view} refresh={refresh} />
+                </div>
+                <div className={styles.column}>
+                    <Members view={view} refresh={refresh} />
+                    <Me view={view} refresh={refresh} />
+                </div>
+            </div>
             <Actions view={view} refresh={refresh} />
         </>
     );

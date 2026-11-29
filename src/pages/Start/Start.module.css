@@ -1,0 +1,73 @@
+﻿.page {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: 4rem;
+    padding: var(--space-xl) 10%;
+    flex: 1;
+}
+
+.logoLink {
+    align-self: flex-start;
+    text-decoration: none;
+}
+
+.bottomLights {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 5%;
+    pointer-events: none;
+}
+
+@media (max-width: 1132px) {
+    .grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-xl);
+        padding: var(--space-md);
+        text-align: center;
+    }
+
+    .bottomLights {
+        position: static;
+    }
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-top: var(--space-xl);
+}
+
+.smallPrint {
+    margin-top: var(--space-md);
+    font-size: var(--font-size-sm);
+}
+
+.wire {
+    fill: none;
+    stroke: var(--color-forest);
+    stroke-opacity: 0.6;
+    stroke-width: 1.5;
+}
+
+.cap {
+    fill: var(--color-forest);
+    opacity: 0.6;
+}
+
+.bulb {
+    animation: twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    10% { opacity: 0.4; }
+}

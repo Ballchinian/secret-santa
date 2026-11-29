@@ -1,0 +1,24 @@
+.card {
+    position: relative;
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+}
+
+.card[data-variant='light'] {
+    --accent: var(--color-berry);
+    background: var(--color-paper);
+    color: var(--color-forest);
+}
+
+.card[data-variant='dark'],
+.card[data-variant='framed'] {
+    --accent: var(--color-gold);
+    background: var(--color-forest);
+    color: var(--color-cream);
+}
+
+.card[data-variant='framed'] {
+    background-clip: padding-box;
+    border: 18px solid var(--color-paper);
+    border-radius: calc(var(--radius-lg) + 18px);
+}

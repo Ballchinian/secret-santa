@@ -1,0 +1,30 @@
+.budget {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-md);
+}
+
+.currency {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.label {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+}
+
+.select {
+    padding: var(--space-sm) var(--space-md);
+    font: inherit;
+    background: var(--color-paper);
+    color: var(--color-forest);
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius-md);
+}
+
+.select:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}

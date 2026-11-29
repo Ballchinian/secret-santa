@@ -1,0 +1,15 @@
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    font-family: var(--font-serif);
+    font-size: var(--font-size-lg);
+}
+
+.avatar[data-color='berry']  { background: color-mix(in srgb, var(--color-berry) 15%, var(--color-paper)); color: var(--color-berry); }
+.avatar[data-color='gold']   { background: var(--color-gold);   color: var(--color-forest); }
+.avatar[data-color='forest'] { background: var(--color-forest); color: var(--color-cream); }

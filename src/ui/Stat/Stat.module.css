@@ -1,0 +1,10 @@
+.stat {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-sm);
+    font-size: var(--font-size-sm);
+}
+
+.label {
+    color: var(--color-muted);
+}

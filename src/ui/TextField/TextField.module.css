@@ -1,0 +1,60 @@
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    min-width: 0;
+}
+
+.label {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    cursor: default;
+}
+
+.optional,
+.description {
+    font-weight: 400;
+    color: var(--color-muted);
+}
+
+.optional {
+    font-style: italic;
+}
+
+.description {
+    font-size: var(--font-size-sm);
+}
+
+.input {
+    width: 100%;
+    padding: var(--space-sm) var(--space-md);
+    font: inherit;
+    background: var(--color-paper);
+    color: var(--color-forest);
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius-md);
+}
+
+textarea.input {
+    min-height: 6rem;
+    resize: vertical;
+}
+
+.input[data-hovered] {
+    border-color: currentColor;
+}
+
+.input[data-focused] {
+    outline: none;
+    border-color: var(--color-forest);
+    box-shadow: var(--focus-ring);
+}
+
+.input[data-invalid] {
+    border-color: var(--color-berry);
+}
+
+.error {
+    font-size: var(--font-size-sm);
+    color: var(--accent);
+}

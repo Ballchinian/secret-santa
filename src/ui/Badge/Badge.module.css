@@ -1,0 +1,14 @@
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-xs) var(--space-sm);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+}
+
+.badge[data-tone='berry']  { background: color-mix(in srgb, var(--color-berry) 15%, var(--color-paper)); color: var(--color-berry); }
+.badge[data-tone='gold']   { background: var(--color-gold);   color: var(--color-forest); }
+.badge[data-tone='forest'] { background: var(--color-forest); color: var(--color-cream); }

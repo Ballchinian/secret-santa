@@ -1,0 +1,30 @@
+:root {
+    --color-forest: #1b3d36;
+    --color-berry: #b6393a;
+    --color-gold: #e2b360;
+    --color-cream: #f5f0e8;
+    --color-paper: #fbf9f6;
+    --color-line: color-mix(in srgb, currentColor 15%, transparent);
+    --color-muted: color-mix(in srgb, currentColor 72%, transparent);
+
+    --font-serif: Georgia, 'Times New Roman', serif;
+    --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.75rem;
+    --font-size-display: clamp(2.75rem, 7vw, 5rem);
+
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2rem;
+
+    --radius-md: 14px;
+    --radius-lg: 28px;
+    --radius-full: 999px;
+
+    --focus-ring: 0 0 0 2px var(--color-cream), 0 0 0 4px var(--color-forest);
+}

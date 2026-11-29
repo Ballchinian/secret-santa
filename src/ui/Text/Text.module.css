@@ -1,0 +1,7 @@
+.text {
+    line-height: 1.6;
+}
+
+.text[data-muted] {
+    color: var(--color-muted);
+}

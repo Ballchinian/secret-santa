@@ -1,0 +1,25 @@
+.eventLink {
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--radius-lg);
+}
+
+.eventLink:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+.event {
+    transition: transform 100ms;
+}
+
+.eventLink:hover .event {
+    transform: scale(1.01);
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-lg);
+    margin-top: var(--space-md);
+}

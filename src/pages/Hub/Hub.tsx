@@ -2,6 +2,7 @@
 import { Badge, Button, Card, Heading, Icon, Stat, Text } from '@ui';
 import type { Currency, HubEvent, Status } from '../../../shared/types';
 import { daysUntil, formatDate, formatMoney } from '../../format';
+import { useInstallPrompt } from '../../hooks/useInstallPrompt';
 import { useApi } from '../../useApi';
 import { Page } from '../Page/Page';
 import layout from '../Page/Page.module.css';
@@ -26,6 +27,7 @@ function Hub() {
     const navigate = useNavigate();
     const { data: events, error } = useApi<HubEvent[]>('/hub');
     const total = events && totalToSpend(events);
+    const { canInstall, showIOSHint, install } = useInstallPrompt();
 
     return (
         <Page snow>
@@ -34,7 +36,9 @@ function Hub() {
             <div className={layout.row}>
                 <Button onPress={() => navigate('/create')}><Icon name="plus" size={18} /> Create</Button>
                 <Button variant="gold" onPress={() => navigate('/join')}><Icon name="users" size={18} /> Join</Button>
+                {canInstall && <Button variant="quiet" onPress={install}><Icon name="download" size={18} /> Install app</Button>}
             </div>
+            {showIOSHint && <Text muted>To install, tap Share then Add to Home Screen.</Text>}
 
             {error && <Text role="alert" className={layout.error}>{error}</Text>}
             {events?.length === 0 && (

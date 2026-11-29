@@ -1,24 +1,33 @@
 import { useEffect, useState } from 'react';
 
-// Chrome/Edge/Android-only event, not in TypeScript's built-in types
-interface BeforeInstallPromptEvent extends Event {
+interface InstallPromptEvent extends Event {
     prompt(): Promise<void>;
-    userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
+let savedPrompt: InstallPromptEvent | null = null;
+
+window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    savedPrompt = event as InstallPromptEvent;
+});
+
+function isInstalled() {
+    const isHomeScreenApp = (navigator as Navigator & { standalone?: boolean }).standalone === true;
+    return window.matchMedia('(display-mode: standalone)').matches || isHomeScreenApp;
+}
+
+function isIOS() {
+    const isIPad = navigator.userAgent.includes('Macintosh') && navigator.maxTouchPoints > 1;
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) || isIPad;
 }
 
 export function useInstallPrompt() {
-    const [promptEvent, setPromptEvent] = useState<BeforeInstallPromptEvent | null>(null);
-    const [installed, setInstalled] = useState(
-        window.matchMedia('(display-mode: standalone)').matches ||
-        (navigator as any).standalone === true // iOS home-screen app
-    );
+    const [prompt, setPrompt] = useState(savedPrompt);
+    const [installed, setInstalled] = useState(isInstalled);
 
     useEffect(() => {
-        const onPrompt = (e: Event) => {
-            e.preventDefault(); // stop the browser's own mini-banner so we can show ours
-            setPromptEvent(e as BeforeInstallPromptEvent);
-        };
-        const onInstalled = () => { setInstalled(true); setPromptEvent(null); };
+        const onPrompt = () => setPrompt(savedPrompt);
+        const onInstalled = () => setInstalled(true);
 
         window.addEventListener('beforeinstallprompt', onPrompt);
         window.addEventListener('appinstalled', onInstalled);
@@ -28,19 +37,16 @@ export function useInstallPrompt() {
         };
     }, []);
 
-    const install = async () => {
-        if (!promptEvent) return;
-        await promptEvent.prompt();
-        setPromptEvent(null); // each event can only be used once
-    };
-
-    const isIOS =
-        /iphone|ipad|ipod/i.test(navigator.userAgent) ||
-        (navigator.userAgent.includes('Macintosh') && navigator.maxTouchPoints > 1); // iPadOS pretends to be a Mac
+    async function install() {
+        if (!prompt) return;
+        await prompt.prompt();
+        savedPrompt = null;
+        setPrompt(null);
+    }
 
     return {
-        canInstall: !!promptEvent && !installed,
-        showIOSHint: isIOS && !installed,
+        canInstall: Boolean(prompt) && !installed,
+        showIOSHint: isIOS() && !installed,
         install,
     };
 }

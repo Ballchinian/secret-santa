@@ -20,7 +20,6 @@ function Start() {
                         <ActionCard title="Create a Secret Santa" description="You set the rules" onPress={() => navigate('/create')} icon={<Icon name="arrow-right" size={18} />} />
                         <ActionCard variant="outline" title="Join an exchange" description="Bring your invite code" onPress={() => navigate('/join')} icon={<Icon name="users" size={26} />} />
                     </div>
-                    <Text muted className={styles.smallPrint}>No email. Deleted 30 days after the exchange.</Text>
                 </Card>
             </section>
             <Garland flip className={styles.bottomLights} />

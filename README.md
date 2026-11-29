@@ -42,6 +42,8 @@ You need Node 24 and Postgres.
 2. On the service, add the variable `DATABASE_URL` referencing the Postgres plugin's `DATABASE_URL`.
 3. Build command `npm run build`, start command `npm start`.
 
+Every push to `main` redeploys.
+
 The site and the API are served from the same domain. That way the key cookie is set by the server and survives Safari's 7-day storage wipe.
 
 ## Layout

@@ -13,7 +13,7 @@ function isWithinAYear(date: string) {
 
 const optionalText = z.string().trim().max(100);
 
-export const personName = z.string().trim().min(1).max(40);
+export const personName = z.string().trim().min(1).max(40, 'Keep names to 40 characters or fewer.');
 
 export const nameBody = z.object({ name: personName });
 

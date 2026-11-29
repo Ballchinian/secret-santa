@@ -19,13 +19,16 @@ export function Guest({ view, refresh }: GuestProps) {
 
     const askToBeLetBackIn = (name: string) => run(() => api('POST', `/events/${view.code}/reclaim`, { name }));
 
-    function submit(form: FormData) {
-        const name = String(form.get('name')).trim();
-        if (!isOpen) return askToBeLetBackIn(name);
+    function join(name: string) {
         return run(async () => {
             const result = await api<JoinResult>('POST', `/events/${view.code}/join`, { name });
             if (!result.joined) setTakenName(result.nameTaken);
         });
+    }
+
+    function submit(form: FormData) {
+        const name = String(form.get('name')).trim();
+        return isOpen ? join(name) : askToBeLetBackIn(name);
     }
 
     const preview = (
@@ -48,12 +51,24 @@ export function Guest({ view, refresh }: GuestProps) {
         return (
             <Card variant="dark">
                 {preview}
-                <Text>{takenName} is already in. Is this you on a new device?</Text>
                 <div className={layout.row}>
+                    <Text>{takenName} is already in. Is this you on a new device?</Text>
                     <Button variant="gold" isDisabled={busy} onPress={() => askToBeLetBackIn(takenName)}>Yes, let me back in</Button>
-                    <Button variant="quiet" onPress={() => setTakenName(undefined)}>No, use another name</Button>
                 </div>
-                {error && <Text role="alert" className={layout.error}>{error}</Text>}
+                <Form onSubmit={(event) => {
+                    event.preventDefault();
+                    join(`${takenName} ${String(new FormData(event.currentTarget).get('alias')).trim()}`);
+                }}>
+                    <TextField
+                        label="Not you? Add a surname or alias"
+                        name="alias"
+                        isRequired
+                        placeholder="e.g. Smith"
+                        description={`So everyone can tell you apart from ${takenName}.`}
+                    />
+                    {error && <Text role="alert" className={layout.error}>{error}</Text>}
+                    <Button type="submit" fullWidth isDisabled={busy}>Join as {takenName} too</Button>
+                </Form>
             </Card>
         );
     }
@@ -71,7 +86,7 @@ export function Guest({ view, refresh }: GuestProps) {
                     {isOpen ? 'Join' : 'Ask to be let back in'} <Icon name="arrow-right" size={18} />
                 </Button>
             </Form>
-            <Text muted>Been here before? <Link to="/key" className={layout.link}>Use your Santa key</Link></Text>
+            <Text muted>Lost your account? <Link to="/key" className={layout.link}>Use your Santa key</Link></Text>
         </Card>
     );
 }

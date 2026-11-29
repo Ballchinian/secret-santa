@@ -4,8 +4,8 @@ import { Button, Card, Eyebrow, Heading, Icon, Text } from '@ui';
 export function Invite({ code }: { code: string }) {
     const [copied, setCopied] = useState(false);
 
-    async function copyLink() {
-        await navigator.clipboard.writeText(`${location.origin}/e/${code}`);
+    async function copyCode() {
+        await navigator.clipboard.writeText(code);
         setCopied(true);
     }
 
@@ -13,9 +13,9 @@ export function Invite({ code }: { code: string }) {
         <Card variant="dark">
             <Eyebrow>Invite code</Eyebrow>
             <Heading>{code}</Heading>
-            <Text muted>Send people the link. It works as the invite and the event page.</Text>
-            <Button variant="quiet" onPress={copyLink}>
-                <Icon name={copied ? 'check' : 'copy'} size={16} /> {copied ? 'Link copied' : 'Copy link'}
+            <Text muted>Send people this code. They can type it in under Join.</Text>
+            <Button variant="quiet" onPress={copyCode}>
+                <Icon name={copied ? 'check' : 'copy'} size={16} /> {copied ? 'Code copied' : 'Copy invite code'}
             </Button>
         </Card>
     );

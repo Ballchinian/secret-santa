@@ -12,7 +12,7 @@ export function DetailsFields({ initial }: { initial?: Details }) {
     return (
         <>
             <TextField label="Exchange name" name="name" isRequired defaultValue={initial?.name} placeholder="e.g. Socially deprived" />
-            <TextField label="Date" name="date" type="date" isRequired defaultValue={initial?.date} />
+            <TextField label="Planned meetup date" name="date" type="date" isRequired defaultValue={initial?.date} />
             <div className={styles.budget}>
                 <label className={styles.currency}>
                     <span className={styles.label}>Currency</span>

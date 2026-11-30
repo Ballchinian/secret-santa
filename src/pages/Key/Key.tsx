@@ -75,7 +75,7 @@ function KeyCard({ secretKey, refresh }: { secretKey: string; refresh: () => Pro
 
     return (
         <Card variant="framed">
-            <Eyebrow>Keep this safe, like a password</Eyebrow>
+            <Eyebrow>To sign in to other devices</Eyebrow>
             <p className={styles.words}>{words}</p>
             <div className={layout.row}>
                 <Button variant="quiet" onPress={copy}>

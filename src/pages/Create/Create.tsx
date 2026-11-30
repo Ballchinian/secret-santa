@@ -1,4 +1,4 @@
-import { Button, Card, Eyebrow, Form, Heading, Icon, Text, TextField } from '@ui';
+import { Button, Card, Form, Heading, Icon, Text, TextField } from '@ui';
 import { useNavigate } from 'react-router';
 import { api } from '../../api';
 import { useAction } from '../../useApi';
@@ -22,7 +22,6 @@ function Create() {
     return (
         <Page>
             <Card>
-                <Eyebrow>New exchange</Eyebrow>
                 <Heading>Create a Secret Santa</Heading>
                 <Form onSubmit={(event) => { event.preventDefault(); create(new FormData(event.currentTarget)); }}>
                     <TextField label="Your name" name="yourName" isRequired autoComplete="given-name" placeholder="e.g. Ethan" description="A nickname is fine." />

@@ -1,0 +1,5 @@
+.frame {
+    padding: 18px;
+    background: var(--color-paper);
+    border-radius: calc(var(--radius-lg) + 18px);
+}

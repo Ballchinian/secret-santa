@@ -20,7 +20,6 @@
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    margin: var(--space-md) 0;
 }
 
 .dots {
@@ -43,44 +42,10 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
-    margin-top: var(--space-md);
 }
 
 .members {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-sm);
-    margin: var(--space-md) 0;
-}
-
-.memberActions {
-    display: flex;
-    font-size: var(--font-size-sm);
-}
-
-.exclusions {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    margin: 0;
-    padding: 0;
-    border: none;
-}
-
-.legend {
-    margin-bottom: var(--space-sm);
-    padding: 0;
-    font-size: var(--font-size-sm);
-    font-weight: 700;
-}
-
-.checkbox {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-}
-
-.checkbox input {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--color-berry);
 }

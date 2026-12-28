@@ -34,11 +34,6 @@
     color: inherit;
 }
 
-.error {
-    font-weight: 600;
-    color: var(--accent);
-}
-
 .between {
     display: flex;
     flex-wrap: wrap;

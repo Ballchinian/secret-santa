@@ -51,5 +51,5 @@ The site and the API are served from the same domain. That way the key cookie is
 ```
 server/   Hono API, Postgres schema, draw and voting rules
 shared/   Types and rules used by both the server and the site
-src/      React site: pages/ for screens, ui/ for the components
+src/      React site: pages/ for screens, ui/ for the components only this site has
 ```

@@ -1,11 +1,11 @@
-import { Button, Card, Form, Heading, Icon, Text, TextField } from '@ui';
+import { Card, Form, SubmitButton, TextField } from '@ethannewiss/ui';
+import { Heading, Icon } from '@ui';
 import { useNavigate } from 'react-router';
 import { api } from '../../api';
 import { useAction } from '../../useApi';
 import { DetailsFields } from '../DetailsFields/DetailsFields';
 import { readDetails } from '../DetailsFields/readDetails';
 import { Page } from '../Page/Page';
-import layout from '../Page/Page.module.css';
 
 function Create() {
     const navigate = useNavigate();
@@ -23,11 +23,10 @@ function Create() {
         <Page>
             <Card>
                 <Heading>Create a Secret Santa</Heading>
-                <Form onSubmit={(event) => { event.preventDefault(); create(new FormData(event.currentTarget)); }}>
-                    <TextField label="Your name" name="yourName" isRequired autoComplete="given-name" placeholder="e.g. Ethan" description="A nickname is fine." />
+                <Form errors={{ form: error }} isPending={busy} onSubmit={(event) => { event.preventDefault(); create(new FormData(event.currentTarget)); }}>
+                    <TextField label="Your name" name="yourName" isRequired autoComplete="given-name" placeholder="A nickname is fine" />
                     <DetailsFields />
-                    {error && <Text role="alert" className={layout.error}>{error}</Text>}
-                    <Button type="submit" fullWidth isDisabled={busy}>Create exchange <Icon name="arrow-right" size={18} /></Button>
+                    <SubmitButton fullWidth>Create exchange <Icon name="arrow-right" size={18} /></SubmitButton>
                 </Form>
             </Card>
         </Page>

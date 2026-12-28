@@ -1,6 +1,7 @@
+import { Button, Card, Form, QuietText, SubmitButton, TextField } from '@ethannewiss/ui';
 import {
-    ActionCard, Accent, Avatar, Badge, Button, Card, Divider, Eyebrow, Form, Heading,
-    Icon, Logo, MemberTile, Stat, Text, TextField,
+    ActionCard, Accent, Avatar, Badge, Divider, Eyebrow, FramedCard, Heading,
+    Icon, Logo, MemberTile, Stat, Text,
 } from '@ui';
 import styles from './Styleguide.module.css';
 
@@ -15,14 +16,14 @@ function Styleguide() {
                 <Heading level={2}>Heading level 2</Heading>
                 <Heading level={3}>Heading level 3</Heading>
                 <Text>Gather your people, share a hint or two, and let the festive matchmaking begin.</Text>
-                <Text muted>Muted text</Text>
+                <QuietText>Muted text</QuietText>
             </section>
 
             <section className={styles.section}>
                 <Eyebrow>Buttons</Eyebrow>
                 <div className={styles.row}>
                     <Button>Create exchange <Icon name="arrow-right" size={18} /></Button>
-                    <Button variant="gold">Draw names</Button>
+                    <Button variant="secondary">Draw names</Button>
                     <Button variant="quiet"><Icon name="arrow-left" size={16} /> Back</Button>
                     <Button isDisabled>Disabled</Button>
                 </div>
@@ -43,29 +44,33 @@ function Styleguide() {
             </section>
 
             <section className={styles.grid}>
-                <Card variant="framed">
-                    <Eyebrow>Start here</Eyebrow>
-                    <Heading>Your festive circle</Heading>
+                <FramedCard>
+                    <hgroup>
+                        <Eyebrow>Start here</Eyebrow>
+                        <Heading>Your festive circle</Heading>
+                    </hgroup>
                     <div className={styles.stack}>
                         <ActionCard title="Create a Secret Santa" description="You set the rules" icon={<Icon name="arrow-right" size={18} />} />
                         <ActionCard variant="outline" title="Join an exchange" description="Bring your invite code" icon={<Icon name="users" size={22} />} />
                     </div>
-                </Card>
+                </FramedCard>
 
                 <Card variant="dark">
-                    <Eyebrow>Invite code</Eyebrow>
-                    <Heading>N69SAZ</Heading>
+                    <hgroup>
+                        <Eyebrow>Invite code</Eyebrow>
+                        <Heading>N69SAZ</Heading>
+                    </hgroup>
                     <Button variant="quiet"><Icon name="copy" size={16} /> Copy code</Button>
                     <Divider />
-                    <Button variant="gold" fullWidth isDisabled>Draw names</Button>
-                    <Text muted>You need at least 3 people</Text>
+                    <Button variant="secondary" fullWidth isDisabled>Draw names</Button>
+                    <QuietText>You need at least 3 people</QuietText>
                 </Card>
 
                 <Card variant="dark">
                     <Heading>Join an exchange</Heading>
                     <Form>
                         <TextField label="Invite code" placeholder="e.g. N69SAZ" isRequired />
-                        <Button variant="gold" type="submit" fullWidth>Join <Icon name="arrow-right" size={18} /></Button>
+                        <SubmitButton variant="secondary" fullWidth>Join <Icon name="arrow-right" size={18} /></SubmitButton>
                     </Form>
                 </Card>
 
@@ -86,12 +91,14 @@ function Styleguide() {
                 </Card>
 
                 <Card>
-                    <Eyebrow>Me</Eyebrow>
-                    <Heading>Your gift hints</Heading>
+                    <hgroup>
+                        <Eyebrow>Me</Eyebrow>
+                        <Heading>Your gift hints</Heading>
+                    </hgroup>
                     <Form>
                         <TextField label="Your name" placeholder="e.g. Maya" isRequired />
-                        <TextField label="Gift hints" optional multiline placeholder="Books, pottery, ugly shirts..." />
-                        <Button type="submit" fullWidth>Save <Icon name="check" size={18} /></Button>
+                        <TextField label="Gift hints" isOptional multiline placeholder="e.g. books, pottery, ugly shirts" />
+                        <SubmitButton fullWidth>Save <Icon name="check" size={18} /></SubmitButton>
                     </Form>
                 </Card>
             </section>

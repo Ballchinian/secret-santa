@@ -1,5 +1,6 @@
 ﻿import { Link, useNavigate } from 'react-router';
-import { Badge, Button, Card, Heading, Icon, Stat, Text } from '@ui';
+import { Button, ButtonRow, Card, FormError, QuietText } from '@ethannewiss/ui';
+import { Badge, Heading, Icon, Stat } from '@ui';
 import type { Currency, HubEvent, Status } from '../../../shared/types';
 import { daysUntil, formatDate, formatMoney } from '../../format';
 import { useInstallPrompt } from '../../hooks/useInstallPrompt';
@@ -33,26 +34,26 @@ function Hub() {
         <Page snow>
             <Heading level={1}>Your exchanges</Heading>
             {total && <Stat label="Total to spend" value={total} />}
-            <div className={layout.row}>
+            <ButtonRow>
                 <Button onPress={() => navigate('/create')}><Icon name="plus" size={18} /> Create</Button>
-                <Button variant="gold" onPress={() => navigate('/join')}><Icon name="users" size={18} /> Join</Button>
+                <Button variant="secondary" onPress={() => navigate('/join')}><Icon name="users" size={18} /> Join</Button>
                 <Button variant="quiet" onPress={() => navigate('/key')}><Icon name="key" size={18} /> Your Santa key</Button>
                 {canInstall &&<Button variant="quiet" onPress={install}><Icon name="download" size={18} /> Install app</Button>}
-            </div>
-            {showIOSHint && <Text muted>To install, tap Share then Add to Home Screen.</Text>}
+            </ButtonRow>
+            {showIOSHint && <QuietText>To install, tap Share then Add to Home Screen.</QuietText>}
 
-            {error && <Text role="alert" className={layout.error}>{error}</Text>}
+            <FormError>{error}</FormError>
             {events?.length === 0 && (
                 <Card>
                     <Heading>No exchanges yet</Heading>
-                    <Text muted>Create one for your group, or join with an invite code.</Text>
-                    <Text muted>Been here before? <Link to="/key" className={layout.link}>Use your Santa key</Link></Text>
+                    <QuietText>Create one for your group, or join with an invite code.</QuietText>
+                    <QuietText>Been here before? <Link to="/key" className={layout.link}>Use your Santa key</Link></QuietText>
                 </Card>
             )}
 
             {events?.map((event) => (
                 <Link key={event.code} to={`/e/${event.code}`} className={styles.eventLink}>
-                    <Card className={styles.event}>
+                    <Card>
                         <div className={layout.between}>
                             <Heading level={3}>{event.name}</Heading>
                             <span className={layout.row}>

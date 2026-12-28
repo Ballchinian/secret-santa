@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Button, Card, Form, Heading, Stat, Text } from '@ui';
+import { Button, ButtonRow, Card, Form, QuietText, SubmitButton } from '@ethannewiss/ui';
+import { Heading, Stat } from '@ui';
 import type { MemberView } from '../../../shared/types';
 import { api } from '../../api';
 import { daysUntil, formatBudget, formatDate } from '../../format';
@@ -34,14 +35,13 @@ export function Details({ view, refresh }: DetailsProps) {
             </div>
 
             {editing ? (
-                <Form onSubmit={(event) => { event.preventDefault(); save(new FormData(event.currentTarget)); }}>
+                <Form errors={{ form: error }} isPending={busy} onSubmit={(event) => { event.preventDefault(); save(new FormData(event.currentTarget)); }}>
                     <DetailsFields initial={details} />
-                    {!me.isOrganiser && <Text muted>Your change becomes a vote for the group.</Text>}
-                    {error && <Text role="alert" className={layout.error}>{error}</Text>}
-                    <div className={layout.row}>
-                        <Button type="submit" isDisabled={busy}>{me.isOrganiser ? 'Save' : 'Propose'}</Button>
+                    {!me.isOrganiser && <QuietText>Your change becomes a vote for the group.</QuietText>}
+                    <ButtonRow>
+                        <SubmitButton>{me.isOrganiser ? 'Save' : 'Propose'}</SubmitButton>
                         <Button variant="quiet" onPress={() => setEditing(false)}>Cancel</Button>
-                    </div>
+                    </ButtonRow>
                 </Form>
             ) : (
                 <div className={styles.stats}>

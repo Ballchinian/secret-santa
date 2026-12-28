@@ -1,8 +1,10 @@
-import { Badge, Button, Card, Heading, Icon, MemberTile, Text } from '@ui';
-import type { Action, Member, MemberView } from '../../../shared/types';
+import { Button, Card, FormError, QuietText } from '@ethannewiss/ui';
+import { Badge, Heading, Icon, MemberTile } from '@ui';
+import type { Member, MemberView } from '../../../shared/types';
 import { api } from '../../api';
 import { useAction } from '../../useApi';
 import layout from '../Page/Page.module.css';
+import { ChangeOrganiser } from './ChangeOrganiser';
 import styles from './Event.module.css';
 
 interface MembersProps {
@@ -14,31 +16,17 @@ export function Members({ view, refresh }: MembersProps) {
     const { run, busy, error } = useAction(refresh);
     const canManage = view.status !== 'ended';
 
-    function act(action: Action, question: string) {
-        if (view.me.isOrganiser && !confirm(question)) return;
-        run(() => api('POST', `/events/${view.code}/actions`, action));
+    function remove(member: Member) {
+        if (view.me.isOrganiser && !confirm(`Remove ${member.name} from the exchange?`)) return;
+        run(() => api('POST', `/events/${view.code}/actions`, { type: 'remove', memberId: member.id }));
     }
 
-    function actionsFor(member: Member) {
+    function removeButtonFor(member: Member) {
         if (!canManage || member.isOrganiser || member.id === view.me.id) return undefined;
         return (
-            <span className={styles.memberActions}>
-                <Button
-                    variant="quiet"
-                    isDisabled={busy}
-                    onPress={() => act({ type: 'makeOrganiser', memberId: member.id }, `Make ${member.name} the organiser? You'll stop being the organiser.`)}
-                >
-                    Make organiser
-                </Button>
-                <Button
-                    variant="quiet"
-                    isDisabled={busy}
-                    aria-label={`Remove ${member.name}`}
-                    onPress={() => act({ type: 'remove', memberId: member.id }, `Remove ${member.name} from the exchange?`)}
-                >
-                    <Icon name="x" size={16} />
-                </Button>
-            </span>
+            <Button variant="quiet" isDisabled={busy} aria-label={`Remove ${member.name}`} onPress={() => remove(member)}>
+                <Icon name="x" size={16} />
+            </Button>
         );
     }
 
@@ -54,12 +42,13 @@ export function Members({ view, refresh }: MembersProps) {
                         key={member.id}
                         name={member.name}
                         role={[member.isOrganiser && 'Organiser', member.id === view.me.id && 'You'].filter(Boolean).join(' · ')}
-                        action={actionsFor(member)}
+                        action={removeButtonFor(member)}
                     />
                 ))}
             </div>
-            {!view.me.isOrganiser && canManage && <Text muted>Removing someone or changing the organiser becomes a vote.</Text>}
-            {error && <Text role="alert" className={layout.error}>{error}</Text>}
+            {canManage && <ChangeOrganiser view={view} refresh={refresh} />}
+            {!view.me.isOrganiser && canManage && <QuietText>Removing someone starts a vote.</QuietText>}
+            <FormError>{error}</FormError>
         </Card>
     );
 }

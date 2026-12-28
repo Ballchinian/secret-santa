@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Button, Card, Eyebrow, Heading, Icon, Text } from '@ui';
+import { Button, Card, QuietText } from '@ethannewiss/ui';
+import { Eyebrow, Heading, Icon } from '@ui';
 
 export function Invite({ code }: { code: string }) {
     const [copied, setCopied] = useState(false);
@@ -11,9 +12,11 @@ export function Invite({ code }: { code: string }) {
 
     return (
         <Card variant="dark">
-            <Eyebrow>Invite code</Eyebrow>
-            <Heading>{code}</Heading>
-            <Text muted>Send people this code. They can type it in under Join.</Text>
+            <hgroup>
+                <Eyebrow>Invite code</Eyebrow>
+                <Heading>{code}</Heading>
+            </hgroup>
+            <QuietText>Send people this code. They can type it in under Join.</QuietText>
             <Button variant="quiet" onPress={copyCode}>
                 <Icon name={copied ? 'check' : 'copy'} size={16} /> {copied ? 'Code copied' : 'Copy invite code'}
             </Button>

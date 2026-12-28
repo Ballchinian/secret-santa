@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { Button, Card, Eyebrow, Form, Heading, Icon, Text, TextField } from '@ui';
+import { Button, Card, Form, QuietText, SubmitButton, TextField } from '@ethannewiss/ui';
+import { Eyebrow, Heading, Icon, Text } from '@ui';
 import type { GuestView, JoinResult } from '../../../shared/types';
 import { api } from '../../api';
 import { formatDate } from '../../format';
@@ -32,10 +33,10 @@ export function Guest({ view, refresh }: GuestProps) {
     }
 
     const preview = (
-        <>
+        <hgroup>
             <Eyebrow>{view.people} {view.people === 1 ? 'person' : 'people'} · {formatDate(view.date)}</Eyebrow>
             <Heading>{view.name}</Heading>
-        </>
+        </hgroup>
     );
 
     if (view.reclaimRequested) {
@@ -51,11 +52,9 @@ export function Guest({ view, refresh }: GuestProps) {
         return (
             <Card variant="dark">
                 {preview}
-                <div className={layout.row}>
-                    <Text>{takenName} is already in. Is this you on a new device?</Text>
-                    <Button variant="gold" isDisabled={busy} onPress={() => askToBeLetBackIn(takenName)}>Yes, let me back in</Button>
-                </div>
-                <Form onSubmit={(event) => {
+                <Text>{takenName} is already in. Is this you on a new device?</Text>
+                <Button variant="secondary" isDisabled={busy} onPress={() => askToBeLetBackIn(takenName)}>Yes, let me back in</Button>
+                <Form errors={{ form: error }} isPending={busy} onSubmit={(event) => {
                     event.preventDefault();
                     join(`${takenName} ${String(new FormData(event.currentTarget).get('alias')).trim()}`);
                 }}>
@@ -64,10 +63,8 @@ export function Guest({ view, refresh }: GuestProps) {
                         name="alias"
                         isRequired
                         placeholder="e.g. Smith"
-                        description={`So everyone can tell you apart from ${takenName}.`}
                     />
-                    {error && <Text role="alert" className={layout.error}>{error}</Text>}
-                    <Button type="submit" fullWidth isDisabled={busy}>Join as {takenName} too</Button>
+                    <SubmitButton fullWidth>Join as {takenName} too</SubmitButton>
                 </Form>
             </Card>
         );
@@ -76,17 +73,16 @@ export function Guest({ view, refresh }: GuestProps) {
     return (
         <Card variant="dark">
             {preview}
-            <Text muted>
+            <QuietText>
                 {isOpen ? 'You have been invited. Add your name to join.' : 'Names have been drawn, so joining is closed. Already in? Type your name to ask to be let back in.'}
-            </Text>
-            <Form onSubmit={(event) => { event.preventDefault(); submit(new FormData(event.currentTarget)); }}>
-                <TextField label="Your name" name="name" isRequired autoComplete="given-name" description="A nickname is fine." />
-                {error && <Text role="alert" className={layout.error}>{error}</Text>}
-                <Button variant="gold" type="submit" fullWidth isDisabled={busy}>
+            </QuietText>
+            <Form errors={{ form: error }} isPending={busy} onSubmit={(event) => { event.preventDefault(); submit(new FormData(event.currentTarget)); }}>
+                <TextField label="Your name" name="name" isRequired autoComplete="given-name" placeholder="A nickname is fine" />
+                <SubmitButton variant="secondary" fullWidth>
                     {isOpen ? 'Join' : 'Ask to be let back in'} <Icon name="arrow-right" size={18} />
-                </Button>
+                </SubmitButton>
             </Form>
-            <Text muted>Lost your account? <Link to="/key" className={layout.link}>Use your Santa key</Link></Text>
+            <QuietText>Lost your account? <Link to="/key" className={layout.link}>Use your Santa key</Link></QuietText>
         </Card>
     );
 }

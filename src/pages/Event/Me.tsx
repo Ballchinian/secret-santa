@@ -1,11 +1,10 @@
 import { useState } from 'react';
-import { Button, Card, Eyebrow, Form, Heading, Text, TextField } from '@ui';
+import { Card, Checkbox, CheckboxGroup, Form, QuietText, SubmitButton, TextField } from '@ethannewiss/ui';
+import { Eyebrow, Heading } from '@ui';
 import { maxExclusions, MIN_OPTIONS } from '../../../shared/rules';
 import type { MemberView } from '../../../shared/types';
 import { api } from '../../api';
 import { useAction } from '../../useApi';
-import layout from '../Page/Page.module.css';
-import styles from './Event.module.css';
 
 interface MeProps {
     view: MemberView;
@@ -22,9 +21,9 @@ export function Me({ view, refresh }: MeProps) {
     const limit = maxExclusions(view.members.length);
     const canExclude = view.status === 'waiting' && (limit > 0 || exclusions.length > 0);
 
-    function toggle(id: string) {
+    function pick(ids: string[]) {
         setSaved(false);
-        setPicked(exclusions.includes(id) ? exclusions.filter((other) => other !== id) : [...exclusions, id]);
+        setPicked(ids);
     }
 
     function save(form: FormData) {
@@ -36,43 +35,45 @@ export function Me({ view, refresh }: MeProps) {
 
     return (
         <Card>
-            <Eyebrow>Me</Eyebrow>
-            <Heading>{view.me.name}</Heading>
-            <Form onSubmit={(event) => { event.preventDefault(); save(new FormData(event.currentTarget)); }}>
+            <hgroup>
+                <Eyebrow>Me</Eyebrow>
+                <Heading>{view.me.name}</Heading>
+            </hgroup>
+            <Form errors={{ form: error }} isPending={busy} onSubmit={(event) => { event.preventDefault(); save(new FormData(event.currentTarget)); }}>
                 <TextField
                     label="Gift hints"
                     name="hints"
-                    optional
+                    isOptional
                     multiline
                     defaultValue={view.me.hints}
                     onChange={() => setSaved(false)}
-                    placeholder="Sizes, things you love, things you'd rather not get..."
+                    placeholder="Sizes, things you love, things you'd rather not get"
                     description="Only the person who draws you sees these."
                 />
 
                 {canExclude && (
-                    <fieldset className={styles.exclusions}>
-                        <legend className={styles.legend}>I'd rather not draw</legend>
+                    <CheckboxGroup
+                        label="I'd rather not draw"
+                        description={`Private. You need to leave at least ${MIN_OPTIONS} people you could draw.`}
+                        value={exclusions}
+                        onChange={pick}
+                    >
                         {others.map((member) => (
-                            <label key={member.id} className={styles.checkbox}>
-                                <input
-                                    type="checkbox"
-                                    checked={exclusions.includes(member.id)}
-                                    disabled={!exclusions.includes(member.id) && exclusions.length >= limit}
-                                    onChange={() => toggle(member.id)}
-                                />
+                            <Checkbox
+                                key={member.id}
+                                value={member.id}
+                                isDisabled={!exclusions.includes(member.id) && exclusions.length >= limit}
+                            >
                                 {member.name}
-                            </label>
+                            </Checkbox>
                         ))}
-                        <Text muted>Private. You need to leave at least {MIN_OPTIONS} people you could draw.</Text>
-                    </fieldset>
+                    </CheckboxGroup>
                 )}
 
                 {view.me.exclusionsWillBeIgnored && (
-                    <Text muted>Only 1 person is left that you could draw, so your exclusions will be ignored in the draw.</Text>
+                    <QuietText>Only 1 person is left that you could draw, so your exclusions will be ignored in the draw.</QuietText>
                 )}
-                {error && <Text role="alert" className={layout.error}>{error}</Text>}
-                <Button type="submit" isDisabled={busy}>{saved ? 'Saved' : 'Save'}</Button>
+                <SubmitButton fullWidth>{saved ? 'Saved' : 'Save'}</SubmitButton>
             </Form>
         </Card>
     );

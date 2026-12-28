@@ -1,4 +1,5 @@
-import { Button, Card, Form, Heading, Icon, Text, TextField } from '@ui';
+import { Card, Form, QuietText, SubmitButton, TextField } from '@ethannewiss/ui';
+import { Heading, Icon } from '@ui';
 import { useNavigate } from 'react-router';
 import { Page } from '../Page/Page';
 
@@ -14,13 +15,13 @@ function Join() {
         <Page>
             <Card variant="dark">
                 <Heading>Join an exchange</Heading>
-                <Text muted>Type the invite code, or paste the link you were sent.</Text>
+                <QuietText>Type the invite code, or paste the link you were sent.</QuietText>
                 <Form onSubmit={(event) => {
                     event.preventDefault();
                     navigate(`/e/${codeFrom(String(new FormData(event.currentTarget).get('code')))}`);
                 }}>
                     <TextField label="Invite code" name="code" isRequired autoComplete="off" placeholder="e.g. N69SAZ" />
-                    <Button variant="gold" type="submit" fullWidth>Continue <Icon name="arrow-right" size={18} /></Button>
+                    <SubmitButton variant="secondary" fullWidth>Continue <Icon name="arrow-right" size={18} /></SubmitButton>
                 </Form>
             </Card>
         </Page>

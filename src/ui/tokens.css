@@ -1,30 +1,49 @@
-:root {
-    --color-forest: #1b3d36;
-    --color-berry: #b6393a;
-    --color-gold: #e2b360;
-    --color-cream: #f5f0e8;
-    --color-paper: #fbf9f6;
-    --color-line: color-mix(in srgb, currentColor 15%, transparent);
-    --color-muted: color-mix(in srgb, currentColor 72%, transparent);
+@layer tokens, base, ui;
 
-    --font-serif: Georgia, 'Times New Roman', serif;
-    --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+@layer tokens {
+    :root {
+        --color-forest: #1b3d36;
+        --color-berry: #b6393a;
+        --color-gold: #e2b360;
+        --color-cream: #f5f0e8;
+        --color-paper: #fbf9f6;
+        --color-line: color-mix(in srgb, currentColor 15%, transparent);
+        --color-muted: color-mix(in srgb, currentColor 72%, transparent);
 
-    --font-size-sm: 0.875rem;
-    --font-size-md: 1rem;
-    --font-size-lg: 1.25rem;
-    --font-size-xl: 1.75rem;
-    --font-size-display: clamp(2.75rem, 7vw, 5rem);
+        --font-serif: Georgia, 'Times New Roman', serif;
+        --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
 
-    --space-xs: 0.25rem;
-    --space-sm: 0.5rem;
-    --space-md: 1rem;
-    --space-lg: 1.5rem;
-    --space-xl: 2rem;
+        --font-size-sm: 0.875rem;
+        --font-size-md: 1rem;
+        --font-size-lg: 1.25rem;
+        --font-size-xl: 1.75rem;
+        --font-size-display: clamp(2.75rem, 7vw, 5rem);
 
-    --radius-md: 14px;
-    --radius-lg: 28px;
-    --radius-full: 999px;
+        --space-xs: 0.25rem;
+        --space-sm: 0.5rem;
+        --space-md: 1rem;
+        --space-lg: 1.5rem;
+        --space-xl: 2rem;
 
-    --focus-ring: 0 0 0 2px var(--color-cream), 0 0 0 4px var(--color-forest);
+        --radius-md: 14px;
+        --radius-lg: 28px;
+        --radius-full: 999px;
+    }
+
+    :root,
+    .ui-dark {
+        color-scheme: light;
+
+        --color-background: light-dark(var(--color-cream), var(--color-forest));
+        --color-text: light-dark(var(--color-forest), var(--color-cream));
+        --color-action: var(--color-berry);
+        --color-on-action: var(--color-cream);
+        --color-secondary: var(--color-gold);
+        --color-on-secondary: var(--color-forest);
+        --color-field: var(--color-paper);
+        --color-on-field: var(--color-forest);
+
+        --accent: light-dark(var(--color-berry), var(--color-gold));
+        --focus-ring: 0 0 0 2px var(--color-background), 0 0 0 4px var(--color-text);
+    }
 }

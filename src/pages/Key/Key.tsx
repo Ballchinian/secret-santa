@@ -1,7 +1,8 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { Link } from 'react-router';
 import { renderSVG } from 'uqr';
-import { Button, Card, Eyebrow, Form, Heading, Icon, Text, TextField } from '@ui';
+import { Button, Card, Form, FormError, QuietText, SubmitButton, TextField } from '@ethannewiss/ui';
+import { Eyebrow, FramedCard, Heading, Icon, Text } from '@ui';
 import { api } from '../../api';
 import { useAction, useApi } from '../../useApi';
 import { Page } from '../Page/Page';
@@ -40,16 +41,15 @@ function Key() {
                 </Card>
             )}
             {data?.key ? <KeyCard secretKey={data.key} refresh={refresh} /> : data && (
-                <Text muted>This device doesn't have a key yet. You get one when you create or join an exchange.</Text>
+                <QuietText>This device doesn't have a key yet. You get one when you create or join an exchange.</QuietText>
             )}
 
             <Card>
                 <Heading>Use a key from another device</Heading>
-                <Form onSubmit={(event) => { event.preventDefault(); signInWith(String(new FormData(event.currentTarget).get('key'))); }}>
+                <Form errors={{ form: error }} isPending={busy} onSubmit={(event) => { event.preventDefault(); signInWith(String(new FormData(event.currentTarget).get('key'))); }}>
                     <input type="text" name="username" value="Secret Santa" autoComplete="username" readOnly hidden />
                     <TextField label="Your five words" name="key" isRequired autoComplete="current-password" placeholder="cocoa mitten pine otter bell" />
-                    {error && <Text role="alert" className={layout.error}>{error}</Text>}
-                    <Button type="submit" isDisabled={busy}>Use this key</Button>
+                    <SubmitButton fullWidth>Use this key</SubmitButton>
                 </Form>
             </Card>
         </Page>
@@ -74,31 +74,29 @@ function KeyCard({ secretKey, refresh }: { secretKey: string; refresh: () => Pro
     }
 
     return (
-        <Card variant="framed">
+        <FramedCard>
             <Eyebrow>To sign in to other devices</Eyebrow>
             <p className={styles.words}>{words}</p>
-            <div className={layout.row}>
-                <Button variant="quiet" onPress={copy}>
-                    <Icon name={copied ? 'check' : 'copy'} size={16} /> {copied ? 'Copied' : 'Copy words'}
-                </Button>
-            </div>
+            <Button variant="quiet" onPress={copy}>
+                <Icon name={copied ? 'check' : 'copy'} size={16} /> {copied ? 'Copied' : 'Copy words'}
+            </Button>
 
             <img className={styles.qr} src={qrCode} alt="QR code that signs you in on another device" />
-            <Text muted>Scan this with your phone, or open your key link on another device.</Text>
+            <QuietText>Scan this with your phone, or open your key link on another device.</QuietText>
 
             {savedToPasswords ? (
                 <Text>Your browser should offer to save it now.</Text>
             ) : (
-                <form className={styles.save} onSubmit={(event) => { event.preventDefault(); setSavedToPasswords(true); }}>
+                <Form onSubmit={(event) => { event.preventDefault(); setSavedToPasswords(true); }}>
                     <input type="text" name="username" value="Secret Santa" autoComplete="username" readOnly hidden />
                     <input type="password" name="password" value={secretKey} autoComplete="new-password" readOnly hidden />
-                    <Button type="submit" variant="gold">Save to my passwords</Button>
-                </form>
+                    <SubmitButton variant="secondary">Save to my passwords</SubmitButton>
+                </Form>
             )}
 
             <Button variant="quiet" isDisabled={busy} onPress={replaceKey}>Get a new key</Button>
-            {error && <Text role="alert" className={layout.error}>{error}</Text>}
-        </Card>
+            <FormError>{error}</FormError>
+        </FramedCard>
     );
 }
 

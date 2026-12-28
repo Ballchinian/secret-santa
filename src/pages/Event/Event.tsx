@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { Button, Card, Eyebrow, Heading, Text } from '@ui';
+import { Button, ButtonRow, Card, FormError, QuietText } from '@ethannewiss/ui';
+import { Eyebrow, FramedCard, Heading, Text } from '@ui';
 import { MIN_PEOPLE_TO_DRAW } from '../../../shared/rules';
 import type { EventView, MemberView } from '../../../shared/types';
 import { api } from '../../api';
@@ -32,7 +33,7 @@ function Event() {
             <Page>
                 <Card>
                     <Heading>Hmm, that didn't work</Heading>
-                    <Text muted>{error}</Text>
+                    <QuietText>{error}</QuietText>
                     <Text><Link to="/join" className={layout.link}>Try another code</Link></Text>
                 </Card>
             </Page>
@@ -41,7 +42,7 @@ function Event() {
 
     return (
         <Page snow wide={data?.role === 'member'}>
-            {!data && <Text muted>Loading…</Text>}
+            {!data && <QuietText>Loading…</QuietText>}
             {data?.role === 'guest' && <Guest view={data} refresh={refresh} />}
             {data?.role === 'member' && <Exchange view={data} refresh={refresh} />}
         </Page>
@@ -54,15 +55,15 @@ function Exchange({ view, refresh }: { view: MemberView; refresh: () => Promise<
     return (
         <>
             <KeyReminder />
-            <header>
+            <hgroup>
                 <Eyebrow>{formatDate(details.date)} · {daysUntil(details.date)}</Eyebrow>
                 <Heading level={1}>{details.name}</Heading>
-            </header>
+            </hgroup>
             <div className={styles.columns}>
                 <div className={styles.column}>
                     <Votes view={view} refresh={refresh} />
                     {view.yourPerson && <YourPerson code={view.code} person={view.yourPerson} />}
-                    {view.exclusionsIgnored && <Text muted>{IGNORED_NOTICES[view.exclusionsIgnored]}</Text>}
+                    {view.exclusionsIgnored && <QuietText>{IGNORED_NOTICES[view.exclusionsIgnored]}</QuietText>}
                     {status === 'waiting' && <Invite code={view.code} />}
                     <Details view={view} refresh={refresh} />
                 </div>
@@ -92,10 +93,10 @@ function Actions({ view, refresh }: { view: MemberView; refresh: () => Promise<v
     }
 
     return (
-        <section className={layout.row}>
+        <ButtonRow>
             {status === 'waiting' && (
                 <Button
-                    variant="gold"
+                    variant="secondary"
                     isDisabled={busy || !enoughPeople}
                     onPress={() => run(() => api('POST', `/events/${view.code}/actions`, { type: 'draw' }))}
                 >
@@ -103,10 +104,10 @@ function Actions({ view, refresh }: { view: MemberView; refresh: () => Promise<v
                 </Button>
             )}
             <Button variant="quiet" isDisabled={busy || mustHandOver} onPress={leave}>Leave exchange</Button>
-            {status === 'waiting' && !enoughPeople && <Text muted>You need at least {MIN_PEOPLE_TO_DRAW} people to draw names.</Text>}
-            {mustHandOver && <Text muted>Make someone else organiser before you leave.</Text>}
-            {error && <Text role="alert" className={layout.error}>{error}</Text>}
-        </section>
+            {status === 'waiting' && !enoughPeople && <QuietText>You need at least {MIN_PEOPLE_TO_DRAW} people to draw names.</QuietText>}
+            {mustHandOver && <QuietText>Make someone else organiser before you leave.</QuietText>}
+            <FormError>{error}</FormError>
+        </ButtonRow>
     );
 }
 
@@ -120,15 +121,17 @@ function KeyReminder() {
     }
 
     return (
-        <Card variant="framed">
-            <Eyebrow>Save your Santa key</Eyebrow>
-            <Heading level={3}>It's how you get back in</Heading>
-            <Text muted>No email, no password. Your key is five words that open your exchanges on any device.</Text>
-            <div className={layout.row}>
+        <FramedCard>
+            <hgroup>
+                <Eyebrow>Save your Santa key</Eyebrow>
+                <Heading level={3}>It's how you get back in</Heading>
+            </hgroup>
+            <QuietText>No email, no password. Your key is five words that open your exchanges on any device.</QuietText>
+            <ButtonRow>
                 <Link to="/key" onClick={dismiss} className={layout.link}>See my key</Link>
                 <Button variant="quiet" onPress={dismiss}>Not now</Button>
-            </div>
-        </Card>
+            </ButtonRow>
+        </FramedCard>
     );
 }
 

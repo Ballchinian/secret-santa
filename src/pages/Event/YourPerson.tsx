@@ -1,4 +1,4 @@
-import { Card, Eyebrow, GiftBox, Heading, Text } from '@ui';
+import { Eyebrow, FramedCard, GiftBox, Heading, Text } from '@ui';
 
 interface YourPersonProps {
     code: string;
@@ -7,12 +7,12 @@ interface YourPersonProps {
 
 export function YourPerson({ code, person }: YourPersonProps) {
     return (
-        <Card variant="framed">
+        <FramedCard>
             <Eyebrow>Your person</Eyebrow>
             <GiftBox storageKey={`unwrapped-${code}`}>
                 <Heading>{person.name}</Heading>
                 <Text>{person.hints || "They haven't added any gift hints yet."}</Text>
             </GiftBox>
-        </Card>
+        </FramedCard>
     );
 }

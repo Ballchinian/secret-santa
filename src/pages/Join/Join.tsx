@@ -1,4 +1,4 @@
-import { Card, Form, QuietText, SubmitButton, TextField } from '@ethannewiss/ui';
+import { Card, Form, QuietText, SubmitButton, TextField } from '@ethannewiss/ui-react';
 import { Heading, Icon } from '@ui';
 import { useNavigate } from 'react-router';
 import { Page } from '../Page/Page';

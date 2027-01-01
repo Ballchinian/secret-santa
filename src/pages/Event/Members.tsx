@@ -1,4 +1,4 @@
-import { Button, Card, FormError, QuietText } from '@ethannewiss/ui';
+import { Button, Card, FormError, QuietText } from '@ethannewiss/ui-react';
 import { Badge, Heading, Icon, MemberTile } from '@ui';
 import type { Member, MemberView } from '../../../shared/types';
 import { api } from '../../api';

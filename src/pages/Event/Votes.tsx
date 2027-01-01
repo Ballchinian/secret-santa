@@ -1,4 +1,4 @@
-import { Button, ButtonRow, Card, FormError, QuietText } from '@ethannewiss/ui';
+import { Button, ButtonRow, Card, FormError, QuietText } from '@ethannewiss/ui-react';
 import { Eyebrow, Heading } from '@ui';
 import type { MemberView, Proposal } from '../../../shared/types';
 import { api } from '../../api';

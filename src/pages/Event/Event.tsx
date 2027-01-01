@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { Button, ButtonRow, Card, FormError, QuietText } from '@ethannewiss/ui';
+import { Button, ButtonRow, Card, FormError, QuietText } from '@ethannewiss/ui-react';
 import { Eyebrow, FramedCard, Heading, Text } from '@ui';
 import { MIN_PEOPLE_TO_DRAW } from '../../../shared/rules';
 import type { EventView, MemberView } from '../../../shared/types';

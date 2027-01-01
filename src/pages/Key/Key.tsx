@@ -1,7 +1,7 @@
 import { useEffect, useEffectEvent, useState } from 'react';
 import { Link } from 'react-router';
 import { renderSVG } from 'uqr';
-import { Button, Card, Form, FormError, QuietText, SubmitButton, TextField } from '@ethannewiss/ui';
+import { Button, Card, Form, FormError, QuietText, SubmitButton, TextField } from '@ethannewiss/ui-react';
 import { Eyebrow, FramedCard, Heading, Icon, Text } from '@ui';
 import { api } from '../../api';
 import { useAction, useApi } from '../../useApi';

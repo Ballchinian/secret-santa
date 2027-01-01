@@ -1,5 +1,5 @@
 ﻿import { Link, useNavigate } from 'react-router';
-import { Button, ButtonRow, Card, FormError, QuietText } from '@ethannewiss/ui';
+import { Button, ButtonRow, Card, FormError, QuietText } from '@ethannewiss/ui-react';
 import { Badge, Heading, Icon, Stat } from '@ui';
 import type { Currency, HubEvent, Status } from '../../../shared/types';
 import { daysUntil, formatDate, formatMoney } from '../../format';

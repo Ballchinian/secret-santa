@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, QuietText } from '@ethannewiss/ui';
+import { Button, Card, QuietText } from '@ethannewiss/ui-react';
 import { Eyebrow, Heading, Icon } from '@ui';
 
 export function Invite({ code }: { code: string }) {

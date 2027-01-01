@@ -1,4 +1,4 @@
-import { Select, TextField } from '@ethannewiss/ui';
+import { Select, TextField } from '@ethannewiss/ui-react';
 import type { Currency, Details } from '../../../shared/types';
 import styles from './DetailsFields.module.css';
 

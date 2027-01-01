@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { Button, Card, Form, QuietText, SubmitButton, TextField } from '@ethannewiss/ui';
+import { Button, Card, Form, QuietText, SubmitButton, TextField } from '@ethannewiss/ui-react';
 import { Eyebrow, Heading, Icon, Text } from '@ui';
 import type { GuestView, JoinResult } from '../../../shared/types';
 import { api } from '../../api';

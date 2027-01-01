@@ -1,4 +1,4 @@
-import { Button, Card, Form, QuietText, SubmitButton, TextField } from '@ethannewiss/ui';
+import { Button, Card, Form, QuietText, SubmitButton, TextField } from '@ethannewiss/ui-react';
 import {
     ActionCard, Accent, Avatar, Badge, Divider, Eyebrow, FramedCard, Heading,
     Icon, Logo, MemberTile, Stat, Text,

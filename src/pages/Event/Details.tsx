@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, ButtonRow, Card, Form, QuietText, SubmitButton } from '@ethannewiss/ui';
+import { Button, ButtonRow, Card, Form, QuietText, SubmitButton } from '@ethannewiss/ui-react';
 import { Heading, Stat } from '@ui';
 import type { MemberView } from '../../../shared/types';
 import { api } from '../../api';

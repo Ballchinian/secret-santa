@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Card, Checkbox, CheckboxGroup, Form, QuietText, SubmitButton, TextField } from '@ethannewiss/ui';
+import { Card, Checkbox, CheckboxGroup, Form, QuietText, SubmitButton, TextField } from '@ethannewiss/ui-react';
 import { Eyebrow, Heading } from '@ui';
 import { maxExclusions, MIN_OPTIONS } from '../../../shared/rules';
 import type { MemberView } from '../../../shared/types';

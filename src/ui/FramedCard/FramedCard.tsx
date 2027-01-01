@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Card } from '@ethannewiss/ui';
+import { Card } from '@ethannewiss/ui-react';
 import styles from './FramedCard.module.css';
 
 export function FramedCard({ children }: { children: ReactNode }) {

@@ -37,8 +37,8 @@ function Hub() {
             <ButtonRow>
                 <Button onPress={() => navigate('/create')}><Icon name="plus" size={18} /> Create</Button>
                 <Button variant="secondary" onPress={() => navigate('/join')}><Icon name="users" size={18} /> Join</Button>
-                <Button variant="quiet" onPress={() => navigate('/key')}><Icon name="key" size={18} /> Your Santa key</Button>
-                {canInstall &&<Button variant="quiet" onPress={install}><Icon name="download" size={18} /> Install app</Button>}
+                <Button variant="link" onPress={() => navigate('/key')}><Icon name="key" size={18} /> Your Santa key</Button>
+                {canInstall &&<Button variant="link" onPress={install}><Icon name="download" size={18} /> Install app</Button>}
             </ButtonRow>
             {showIOSHint && <QuietText>To install, tap Share then Add to Home Screen.</QuietText>}
 

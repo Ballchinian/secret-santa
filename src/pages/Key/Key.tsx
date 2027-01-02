@@ -77,7 +77,7 @@ function KeyCard({ secretKey, refresh }: { secretKey: string; refresh: () => Pro
         <FramedCard>
             <Eyebrow>To sign in to other devices</Eyebrow>
             <p className={styles.words}>{words}</p>
-            <Button variant="quiet" onPress={copy}>
+            <Button variant="outline" onPress={copy}>
                 <Icon name={copied ? 'check' : 'copy'} size={16} /> {copied ? 'Copied' : 'Copy words'}
             </Button>
 
@@ -94,7 +94,7 @@ function KeyCard({ secretKey, refresh }: { secretKey: string; refresh: () => Pro
                 </Form>
             )}
 
-            <Button variant="quiet" isDisabled={busy} onPress={replaceKey}>Get a new key</Button>
+            <Button variant="link" isDisabled={busy} onPress={replaceKey}>Get a new key</Button>
             <FormError>{error}</FormError>
         </FramedCard>
     );

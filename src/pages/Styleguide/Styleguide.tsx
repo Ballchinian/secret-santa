@@ -24,7 +24,7 @@ function Styleguide() {
                 <div className={styles.row}>
                     <Button>Create exchange <Icon name="arrow-right" size={18} /></Button>
                     <Button variant="secondary">Draw names</Button>
-                    <Button variant="quiet"><Icon name="arrow-left" size={16} /> Back</Button>
+                    <Button variant="link"><Icon name="arrow-left" size={16} /> Back</Button>
                     <Button isDisabled>Disabled</Button>
                 </div>
             </section>
@@ -60,7 +60,7 @@ function Styleguide() {
                         <Eyebrow>Invite code</Eyebrow>
                         <Heading>N69SAZ</Heading>
                     </hgroup>
-                    <Button variant="quiet"><Icon name="copy" size={16} /> Copy code</Button>
+                    <Button variant="outline"><Icon name="copy" size={16} /> Copy code</Button>
                     <Divider />
                     <Button variant="secondary" fullWidth isDisabled>Draw names</Button>
                     <QuietText>You need at least 3 people</QuietText>

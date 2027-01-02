@@ -31,7 +31,7 @@ export function Details({ view, refresh }: DetailsProps) {
         <Card>
             <div className={layout.between}>
                 <Heading>Details</Heading>
-                {view.status !== 'ended' && !editing && <Button variant="quiet" onPress={() => setEditing(true)}>Edit</Button>}
+                {view.status !== 'ended' && !editing && <Button variant="link" onPress={() => setEditing(true)}>Edit</Button>}
             </div>
 
             {editing ? (
@@ -40,7 +40,7 @@ export function Details({ view, refresh }: DetailsProps) {
                     {!me.isOrganiser && <QuietText>Your change becomes a vote for the group.</QuietText>}
                     <ButtonRow>
                         <SubmitButton>{me.isOrganiser ? 'Save' : 'Propose'}</SubmitButton>
-                        <Button variant="quiet" onPress={() => setEditing(false)}>Cancel</Button>
+                        <Button variant="link" onPress={() => setEditing(false)}>Cancel</Button>
                     </ButtonRow>
                 </Form>
             ) : (

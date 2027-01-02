@@ -38,13 +38,13 @@ function ProposalCard({ proposal, view, refresh }: VotesProps & { proposal: Prop
             </div>
             <ButtonRow>
                 {proposal.isMine ? (
-                    <Button variant="quiet" isDisabled={busy} onPress={withdraw}>Withdraw</Button>
+                    <Button variant="link" isDisabled={busy} onPress={withdraw}>Withdraw</Button>
                 ) : (
                     <>
                         <Button variant="secondary" isDisabled={busy || proposal.myVote === true} onPress={() => vote(true)}>
                             {view.me.isOrganiser ? 'Approve' : 'Yes'}
                         </Button>
-                        <Button variant="quiet" isDisabled={busy || proposal.myVote === false} onPress={() => vote(false)}>No</Button>
+                        <Button variant="outline" isDisabled={busy || proposal.myVote === false} onPress={() => vote(false)}>No</Button>
                     </>
                 )}
             </ButtonRow>

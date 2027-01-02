@@ -103,7 +103,7 @@ function Actions({ view, refresh }: { view: MemberView; refresh: () => Promise<v
                     {me.isOrganiser ? 'Draw names' : 'Ask to draw names'}
                 </Button>
             )}
-            <Button variant="quiet" isDisabled={busy || mustHandOver} onPress={leave}>Leave exchange</Button>
+            <Button variant="link" isDisabled={busy || mustHandOver} onPress={leave}>Leave exchange</Button>
             {status === 'waiting' && !enoughPeople && <QuietText>You need at least {MIN_PEOPLE_TO_DRAW} people to draw names.</QuietText>}
             {mustHandOver && <QuietText>Make someone else organiser before you leave.</QuietText>}
             <FormError>{error}</FormError>
@@ -129,7 +129,7 @@ function KeyReminder() {
             <QuietText>No email, no password. Your key is five words that open your exchanges on any device.</QuietText>
             <ButtonRow>
                 <Link to="/key" onClick={dismiss} className={layout.link}>See my key</Link>
-                <Button variant="quiet" onPress={dismiss}>Not now</Button>
+                <Button variant="link" onPress={dismiss}>Not now</Button>
             </ButtonRow>
         </FramedCard>
     );

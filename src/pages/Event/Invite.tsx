@@ -17,7 +17,7 @@ export function Invite({ code }: { code: string }) {
                 <Heading>{code}</Heading>
             </hgroup>
             <QuietText>Send people this code. They can type it in under Join.</QuietText>
-            <Button variant="quiet" onPress={copyCode}>
+            <Button variant="outline" onPress={copyCode}>
                 <Icon name={copied ? 'check' : 'copy'} size={16} /> {copied ? 'Code copied' : 'Copy invite code'}
             </Button>
         </Card>

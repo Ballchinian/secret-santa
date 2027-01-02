@@ -23,7 +23,7 @@ export function ChangeOrganiser({ view, refresh }: ChangeOrganiserProps) {
         });
     }
 
-    if (!open) return <Button variant="quiet" onPress={() => setOpen(true)}>{view.me.isOrganiser ? 'Change organiser' : 'Suggest a new organiser'}</Button>;
+    if (!open) return <Button variant="link" onPress={() => setOpen(true)}>{view.me.isOrganiser ? 'Change organiser' : 'Suggest a new organiser'}</Button>;
 
     return (
         <Form errors={{ form: error }} isPending={busy} onSubmit={(event) => { event.preventDefault(); change(new FormData(event.currentTarget)); }}>
@@ -37,7 +37,7 @@ export function ChangeOrganiser({ view, refresh }: ChangeOrganiserProps) {
             />
             <ButtonRow>
                 <SubmitButton>{view.me.isOrganiser ? 'Make organiser' : 'Start a vote'}</SubmitButton>
-                <Button variant="quiet" onPress={() => setOpen(false)}>Cancel</Button>
+                <Button variant="link" onPress={() => setOpen(false)}>Cancel</Button>
             </ButtonRow>
         </Form>
     );
